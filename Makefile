@@ -1,53 +1,44 @@
-# ==========================================
-#
-# ft_irc: IRCSERV MAKEFILE
-#
-#         In Alphabetical Order, by:
-#
-#         chris won <cwon@student.42.fr>
-#         sasakuya <sasakuya@student.42.fr>
-#
-# ==========================================
+# **************************************************************************** #
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    Makefile                                           :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: cwon <cwon@student.42bangkok.com>          +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2026/12/20 16:39:14 by cwon              #+#    #+#              #
+#    Updated: 2026/12/20 17:30:54 by cwon             ###   ########.fr        #
+#                                                                              #
+# **************************************************************************** #
 
-NAME		= ircserv
+NAME = ircserv
 
-CXX			= c++
-CXXFLAGS	= -Wall -Wextra -Werror -std=c++98
-RM			= rm -f
+CXX = c++
+CXXFLAGS = -Wall -Wextra -Werror -std=c++98
 
-# --- Files ---
-SRCS		= main.cpp \
-			  Server.cpp \
-			  Cycle.cpp \
-			  Parser.cpp
-
-OBJS		= $(SRCS:.cpp=.o)
-
-# --- Rules ---
+HEADER = \
+	include/Channel.hpp \
+	include/Client.hpp \
+	include/Message.hpp \
+	include/Replies.hpp \
+	include/Server.hpp
+SRC = 
+MAIN = src/main.cpp
+OBJ = $(SRC:.cpp=.o) $(MAIN:.cpp=.o)
 
 all: $(NAME)
 
-# Linking the executable
-$(NAME): $(OBJS)
-	@echo "Linking objects..."
-	$(CXX) $(CXXFLAGS) $(OBJS) -o $(NAME)
-	@echo "✨ SERVER COMPILED SUCCESSFULLY! Run with: ./ircserv <port> <password> ✨"
+$(NAME): $(OBJ) $(HEADER)
+	$(CXX) $(CXXFLAGS) $(OBJ) -o $(NAME)
 
-# Compiling object files
-%.o: %.cpp Client.hpp Channel.hpp Server.hpp
+%.o: %.cpp $(HEADER) $(TEMPLATE)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
-# Clean object files
 clean:
-	@echo "Sweeping up object files..."
-	$(RM) $(OBJS)
+	rm -f $(OBJ)
 
-# Clean everything including the executable
 fclean: clean
-	@echo "Destroying the server executable..."
-	$(RM) $(NAME)
+	rm -f $(NAME)
 
-# Rebuild from scratch
 re: fclean all
 
 .PHONY: all clean fclean re
