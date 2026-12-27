@@ -6,7 +6,7 @@
 /*   By: cwon <cwon@student.42bangkok.com>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 17:24:39 by cwon              #+#    #+#             */
-/*   Updated: 2026/12/20 17:27:29 by cwon             ###   ########.fr       */
+/*   Updated: 2026/12/27 13:46:13 by cwon             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@
 class Client;
 class Server;
 
-typedef void (*CommandFn)(Server&, Client&, const Message&);
+typedef void (*CommandFn)(Server&, Client&, const struct Message&);
 
 struct Message {
   static Message parse(const std::string& line);
