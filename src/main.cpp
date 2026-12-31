@@ -6,7 +6,7 @@
 /*   By: cwon <cwon@student.42bangkok.com>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 16:37:53 by cwon              #+#    #+#             */
-/*   Updated: 2026/12/27 16:39:01 by cwon             ###   ########.fr       */
+/*   Updated: 2026/12/31 13:46:53 by cwon             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 
 static bool isValidPort(const std::string& str, int& port) {
   long value = 0;
-  
+
   for (std::size_t i = 0; i < str.size(); ++i) {
     if (str[i] < '0' || str[i] > '9')
       return false;
@@ -25,9 +25,9 @@ static bool isValidPort(const std::string& str, int& port) {
     if (value > 65535)
       return false;
   }
+
   if (value == 0)
     return false;
-
   port = static_cast<int>(value);
   return true;
 }

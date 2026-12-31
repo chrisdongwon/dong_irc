@@ -6,7 +6,7 @@
 /*   By: cwon <cwon@student.42bangkok.com>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 17:18:19 by cwon              #+#    #+#             */
-/*   Updated: 2026/12/27 18:58:33 by cwon             ###   ########.fr       */
+/*   Updated: 2026/12/31 14:39:45 by cwon             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,14 +26,23 @@
 #include <string>
 
 Server::Server(int port, const std::string& password)
-    : port_(port), password_(password), fd_(-1) {}
+    : port_(port), password_(password), fd_(-1) {
+}
+
+Server::~Server() {
+  std::map<int, Client>::iterator it = clients_.begin();
+  while (it != clients_.end())
+    close((it++)->first);
+
+  if (fd_ != -1)
+    close(fd_);
+}
 
 void Server::run() {
   std::signal(SIGPIPE, SIG_IGN);
-
   setupSocket();
-  addFd(fd_);
 
+  addFd(fd_);
   std::cout << "Listening on port " << port_ << std::endl;
 
   while (true) {
@@ -56,7 +65,7 @@ void Server::run() {
       if (alive && (revents & POLLOUT))
         alive = write(fd);
       if (!alive)
-        remove(i);
+        removeClient(i);
       else
         ++i;
     }
@@ -117,7 +126,7 @@ void Server::addFd(int fd) {
   pollfds_.push_back((pollfd){fd, POLLIN, 0});
 }
 
-void Server::remove(std::size_t index) {
+void Server::removeClient(std::size_t index) {
   const int fd = pollfds_[index].fd;
   close(fd);
   clients_.erase(fd);
@@ -147,10 +156,4 @@ void Server::setupSocket() {
 
   if (listen(fd_, SOMAXCONN) == -1)
     throw error("listen");
-}
-
-// To reply: _clients.find(fd)->second.queue("...");
-void Server::handleLine(int fd, const std::string& line) {
-  std::cout << "fd " << fd << ": " << line << std::endl;
-  std::cout << "[ready for command parsing]" << std::endl;
 }
