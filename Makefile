@@ -6,7 +6,7 @@
 #    By: cwon <cwon@student.42bangkok.com>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/20 16:39:14 by cwon              #+#    #+#              #
-#    Updated: 2026/12/27 16:52:27 by cwon             ###   ########.fr        #
+#    Updated: 2026/12/31 12:24:39 by cwon             ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,25 +16,31 @@ CXX = c++
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98
 CPPFLAGS = -Iinclude
 
+SRC_DIR = src
+OBJ_DIR = obj
+
 HEADER = \
 	include/Client.hpp \
 	include/Server.hpp
+
 SRC = \
-	src/Client.cpp \
-	src/Server.cpp
-MAIN = src/main.cpp
-OBJ = $(SRC:.cpp=.o) $(MAIN:.cpp=.o)
+	$(SRC_DIR)/Client.cpp \
+	$(SRC_DIR)/Server.cpp \
+	$(SRC_DIR)/main.cpp
+
+OBJ = $(SRC:$(SRC_DIR)/%.cpp=$(OBJ_DIR)/%.o)
 
 all: $(NAME)
 
-$(NAME): $(OBJ) $(HEADER)
-	$(CXX) $(CXXFLAGS) $(CPPFLAGS) $(OBJ) -o $(NAME)
+$(NAME): $(OBJ)
+	$(CXX) $(CXXFLAGS) $(OBJ) -o $(NAME)
 
-%.o: %.cpp $(HEADER) $(TEMPLATE)
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp $(HEADER)
+	@mkdir -p $(@D)
 	$(CXX) $(CXXFLAGS) $(CPPFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(OBJ)
+	rm -rf $(OBJ_DIR)
 
 fclean: clean
 	rm -f $(NAME)
